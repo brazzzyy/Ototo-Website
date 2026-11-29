@@ -10,6 +10,11 @@ frontend:
         - pnpm install --frozen-lockfile
     build:
       commands:
+        - |
+          printf '%s\n' \
+            "CONTACT_EMAIL=${CONTACT_EMAIL:-}" \
+            "RESEND_FROM_EMAIL=${RESEND_FROM_EMAIL:-}" \
+            "RESEND_API_KEY=${RESEND_API_KEY:-}" > .env.production
         - pnpm run build
   artifacts:
     baseDirectory: .next
