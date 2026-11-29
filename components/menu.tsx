@@ -93,7 +93,7 @@ function menuJsonLd() {
 export default function Menu() {
     const navSections = [
         ...foodSections.map(({ id, label }) => ({ id, label })),
-        { id: "drinks", label: "Drinks & Sake" },
+        { id: "drinks", label: "Drinks" },
         { id: "extras", label: "Extras" },
     ];
 
@@ -156,7 +156,7 @@ export default function Menu() {
                 <div className="mx-auto max-w-5xl px-6 sm:px-8 py-14 md:py-20">
                     <div className="flex items-baseline justify-between mb-2">
                         <h2 className="font-league font-bold text-white text-3xl md:text-4xl">
-                            Drinks & Sake
+                            Drinks
                         </h2>
                         <span className="font-league font-bold text-cream/20 text-3xl md:text-5xl select-none" aria-hidden="true">
                             飲み物
@@ -165,7 +165,7 @@ export default function Menu() {
                     <div className="border-t-2 border-cream/40 mb-8 md:mb-10"></div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-10">
                         <div className="flex flex-col gap-6">
-                            <h3 className="font-lexend text-xs tracking-[0.25em] uppercase text-cream/60">Soft Drinks & Tea</h3>
+                            <h3 className="font-lexend text-xs tracking-[0.25em] uppercase text-cream/60">Non-Alcoholic Drinks</h3>
                             {drinks.map((item) => (
                                 <ItemRow key={item.name} item={item} dark />
                             ))}
@@ -197,15 +197,15 @@ export default function Menu() {
                     </span>
                 </div>
                 <div className="border-t-2 border-navy/80 mb-7 md:mb-9"></div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-14 gap-y-3.5">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-14 gap-y-3.5">
                     {ramenExtras.map((item) => (
-                        <div key={item.name} className="flex items-baseline gap-2">
+                        <li key={item.name} className="flex items-baseline gap-2">
                             <span className="font-lexend font-light text-navy text-sm md:text-base">{item.name}</span>
                             <span className="flex-1 border-b border-dotted border-navy/25 -translate-y-1" aria-hidden="true"></span>
                             <span className="font-league font-semibold text-navy text-base md:text-lg">{item.price}</span>
-                        </div>
+                        </li>
                     ))}
-                </div>
+                </ul>
             </section>
 
             {/* Legend + allergy notice */}
