@@ -16,11 +16,7 @@ const OVAL_SIZES = "(min-width: 1024px) 352px, 256px";
 export default function Home() {
   return (
     <>
-      {/* Home Banner — full-photo hero.
-          bg-ink is the base layer: the headline is white, so without it the
-          paper-coloured body showed through as a white flash on every reload
-          until the photo decoded. The blur placeholder then covers that base
-          instantly, so the photo fades up rather than popping in. */}
+      {/* The dark base and blur placeholder cover the hero while the photo loads. */}
       <section className="relative flex min-h-96 md:min-h-125 lg:min-h-175 flex-col items-center justify-center overflow-hidden bg-ink px-4 pt-16 pb-10">
         <Image
           src={homeBanner}
@@ -28,6 +24,7 @@ export default function Home() {
           fill
           sizes="100vw"
           className="object-cover"
+          data-home-hero-enter="photo"
           placeholder="blur"
           priority
         />
@@ -35,16 +32,20 @@ export default function Home() {
         <div className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-black/45 to-transparent" aria-hidden="true"></div>
         <div className="absolute inset-0 bg-black/10" aria-hidden="true"></div>
 
-        <h1 className="anim-rise relative font-league font-medium text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white text-center drop-shadow-[0_4px_16px_rgba(0,0,0,0.45)]">
-          美味しい
+        <h1 lang="ja" aria-label="美味しい" className="relative font-league font-medium text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white text-center drop-shadow-[0_4px_16px_rgba(0,0,0,0.45)]">
+          {Array.from("美味しい", (character) => (
+            <span key={character} aria-hidden="true" data-home-hero-enter="letter" className="inline-block">
+              {character}
+            </span>
+          ))}
         </h1>
-        <span className="anim-rise relative mt-2 font-league font-extralight text-sm sm:text-base md:text-lg lg:text-xl text-white text-center px-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)]" style={{ animationDelay: "0.1s" }}>
+        <span data-home-hero-enter="tagline" className="relative mt-2 font-league font-extralight text-sm sm:text-base md:text-lg lg:text-xl text-white text-center px-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)]">
           Refined. Authentic. Unforgettable.
         </span>
         <Link
           href={"/menu"}
-          className="anim-rise relative mt-4 md:mt-6 bg-white rounded-2xl hover:bg-cream text-navy font-lexend font-normal px-4 py-2 md:px-6 md:py-3 text-sm md:text-base shadow-lg shadow-black/20 transition-colors"
-          style={{ animationDelay: "0.2s" }}
+          data-home-hero-enter="cta"
+          className="relative mt-4 md:mt-6 bg-white rounded-2xl hover:bg-cream text-navy font-lexend font-normal px-4 py-2 md:px-6 md:py-3 text-sm md:text-base shadow-lg shadow-black/20 transition-colors"
         >
           Discover Menu
         </Link>

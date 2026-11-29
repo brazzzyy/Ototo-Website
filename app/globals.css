@@ -88,6 +88,33 @@ body {
   }
 }
 
+@keyframes home-hero-photo-settle {
+  from { transform: scale(1.045); }
+  to { transform: scale(1); }
+}
+
+@keyframes home-hero-content-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-home-hero-enter] {
+    animation: home-hero-content-enter 560ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  [data-home-hero-enter="photo"] {
+    animation: home-hero-photo-settle 1100ms cubic-bezier(0.25, 0.7, 0.3, 1) backwards;
+  }
+
+  [data-home-hero-enter="letter"]:nth-child(2) { animation-delay: 55ms; }
+  [data-home-hero-enter="letter"]:nth-child(3) { animation-delay: 110ms; }
+  [data-home-hero-enter="letter"]:nth-child(4) { animation-delay: 165ms; }
+  [data-home-hero-enter="tagline"] { animation-delay: 220ms; }
+  [data-home-hero-enter="cta"] { animation-delay: 300ms; }
+  [data-home-hero-enter="cta"]:focus-visible { animation: none; }
+}
+
 /* Scroll reveal — <Reveal> flips data-revealed on when the element enters view.
    The hidden state ships in the server HTML so there is no flash of unstyled
    content; the <noscript> block in the root layout unhides everything when JS

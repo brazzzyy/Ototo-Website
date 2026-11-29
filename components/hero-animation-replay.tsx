@@ -12,7 +12,7 @@ export default function HeroAnimationReplay() {
         function onPageShow(event: PageTransitionEvent) {
             if (!event.persisted) return;
             document
-                .querySelectorAll<HTMLElement>(".anim-rise, .anim-bowl, .anim-fade")
+                .querySelectorAll<HTMLElement>(".anim-rise, .anim-bowl, .anim-fade, [data-home-hero-enter]")
                 .forEach((el) => {
                     el.style.animation = "none";
                     void el.offsetWidth; // force reflow so the animation restarts
