@@ -2,6 +2,8 @@
 
 import { Resend } from 'resend';
 
+const emailUnavailable = 'Email service is not configured. Please contact us directly at ototoWI@outlook.com';
+
 /** Escape user input before interpolating into the email HTML. */
 function escapeHtml(value: string): string {
   return value
@@ -13,9 +15,8 @@ function escapeHtml(value: string): string {
 }
 
 export async function submitContactForm(formData: FormData) {
-  const CONTACT_EMAIL = process.env.CONTACT_EMAIL;
-  const RESEND_API_KEY = process.env.RESEND_API_KEY;
-  
+  const { CONTACT_EMAIL, RESEND_API_KEY, RESEND_FROM_EMAIL } = process.env;
+
   const name = (formData.get('name') as string)?.trim().slice(0, 200);
   const email = (formData.get('email') as string)?.trim().slice(0, 320);
   const phone = (formData.get('phone') as string)?.trim().slice(0, 50);
@@ -25,40 +26,24 @@ export async function submitContactForm(formData: FormData) {
     return { success: false, error: 'Please fill in all required fields.' };
   }
 
-  if (!CONTACT_EMAIL) {
-    return { success: false, error: "Email service is not configured. Please contact us directly at ototoWI@outlook.com"}
-  }
-
-  if (!process.env.RESEND_FROM_EMAIL) {
-    return { success: false, error: "Error: There is currenly an issue."}
-  }
-
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
     return { success: false, error: 'Please enter a valid email address.' };
   }
 
-  try {
-    if (!RESEND_API_KEY) {
-      console.error('RESEND_API_KEY is not set in environment variables');
-      console.log('📧 Contact form submission (email not sent - no API key):', { name, email, phone, message });
-      return { 
-        success: false, 
-        error: 'Email service is not configured (API KEY). Please contact us directly at ototoWI@outlook.com' 
-      };
-    }
+  if (!CONTACT_EMAIL || !RESEND_API_KEY || !RESEND_FROM_EMAIL) {
+    const missing = Object.entries({ CONTACT_EMAIL, RESEND_API_KEY, RESEND_FROM_EMAIL })
+      .filter(([, value]) => !value)
+      .map(([name]) => name);
+    console.error('Contact form is missing server environment variables:', missing.join(', '));
+    return { success: false, error: emailUnavailable };
+  }
 
+  try {
     const resend = new Resend(RESEND_API_KEY);
-    
-    const fromEmail = process.env.RESEND_FROM_EMAIL;
-    if (!fromEmail) {
-      console.log(`ERROR: No domain name email: ${fromEmail}`);
-      return { success: false, error: "Error: no domain email configured"
-      }
-    }
-    
-    await resend.emails.send({
-      from: fromEmail,
+
+    const { error } = await resend.emails.send({
+      from: RESEND_FROM_EMAIL,
       to: CONTACT_EMAIL,
       replyTo: email,
       subject: `New Contact Form Submission from ${name.replace(/[\r\n]/g, ' ')} - Ototo Website`,
@@ -91,6 +76,11 @@ Message:
 ${message}
       `.trim(),
     });
+
+    if (error) {
+      console.error('Resend rejected the contact email:', error.name);
+      return { success: false, error: 'Something went wrong. Please try again later.' };
+    }
 
     return { success: true, message: 'Thank you for your message! We\'ll get back to you soon.' };
   } catch (error) {
